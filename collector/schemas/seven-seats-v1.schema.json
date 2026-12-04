@@ -1,0 +1,166 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Seven Seats safe catalog export v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "schemaVersion",
+    "catalogId",
+    "revision",
+    "generatedAt",
+    "movies",
+    "aliases"
+  ],
+  "properties": {
+    "format": {
+      "const": "seven-seats.catalog"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "catalogId": {
+      "type": "string",
+      "pattern": "^catalog_[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "generatedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+    },
+    "movies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "year",
+          "mediaType",
+          "seasonNumber",
+          "providerIds",
+          "availability",
+          "editions"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^movie_[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1800,
+            "maximum": 3000
+          },
+          "mediaType": {
+            "enum": [
+              "movie",
+              "tv"
+            ]
+          },
+          "seasonNumber": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "providerIds": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "tmdb": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,15}$"
+              },
+              "imdb": {
+                "type": "string",
+                "pattern": "^tt[0-9]{1,16}$"
+              }
+            }
+          },
+          "availability": {
+            "enum": [
+              "available",
+              "unknown",
+              "unavailable"
+            ]
+          },
+          "editions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "label",
+                "known",
+                "availability"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^edition_[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "known": {
+                  "type": "boolean"
+                },
+                "availability": {
+                  "enum": [
+                    "available",
+                    "unknown",
+                    "unavailable"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fromMovieId",
+          "toMovieId"
+        ],
+        "properties": {
+          "fromMovieId": {
+            "type": "string",
+            "pattern": "^movie_[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "toMovieId": {
+            "type": "string",
+            "pattern": "^movie_[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          }
+        }
+      }
+    }
+  }
+}

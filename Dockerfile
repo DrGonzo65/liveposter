@@ -1,5 +1,5 @@
 # Use Node.js LTS version
-FROM node:18-alpine
+FROM node:24-alpine
 
 # Set working directory
 WORKDIR /app
@@ -8,10 +8,14 @@ WORKDIR /app
 COPY package*.json ./
 
 # Install dependencies
-RUN npm ci --only=production
+RUN npm ci --omit=dev --omit=optional --ignore-scripts \
+    && node -e "new (require('node:sqlite').DatabaseSync)(':memory:').close()"
 
 # Copy application files
-COPY . .
+COPY server.js app.js ./
+COPY lib ./lib
+COPY public ./public
+COPY collector ./collector
 
 # Create cache directory
 RUN mkdir -p .cache

@@ -1,0 +1,18 @@
+{
+  "kaleidescape": [
+    { "handle": "fixture-k1", "title": "The Lantern", "year": "2001", "source": "kaleidescape", "rating": "PG", "tmdbId": 900001, "posterUrl": "https://art.example.test/lantern.jpg", "overview": "Pinned fixture metadata", "slideshowEnabled": false },
+    { "handle": "fixture-k2", "title": "Harbor Stories (Season 1)", "year": "2010", "source": "kaleidescape", "mediaType": "tv", "seasonNumber": 1, "tmdbId": 900002, "posterUrl": "https://art.example.test/harbor-1.jpg" },
+    { "handle": "fixture-k3", "title": "Harbor Stories (Season 2)", "year": "2010", "source": "kaleidescape", "mediaType": "tv", "seasonNumber": 2, "tmdbId": 900002, "posterUrl": "https://art.example.test/harbor-2.jpg" },
+    { "handle": "fixture-k4", "title": "A Workshop &amp; Friends", "year": "2020", "source": "kaleidescape", "rating": "PG-13" }
+  ],
+  "plex": [
+    { "title": "The Lantern", "year": 2001, "source": "plex", "tmdbId": 900001, "posterUrl": "https://art.example.test/lantern-plex.jpg" },
+    { "title": "The Lantern", "year": 2021, "source": "plex", "rating": "R" },
+    { "title": "Voyage 11", "year": 2011, "source": "plex" }
+  ],
+  "jellyfin": [
+    { "title": "The Lantern", "year": 2001, "source": "jellyfin", "tmdbId": 900001, "posterUrl": "https://art.example.test/lantern-jellyfin.jpg", "officialRating": "PG", "rating": 7.5 },
+    { "title": "Voyage 8", "year": 2008, "source": "jellyfin", "officialRating": "TV-PG", "rating": 6.5 }
+  ],
+  "lastUpdated": "2026-01-01T00:00:00.000Z"
+}

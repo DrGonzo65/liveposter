@@ -1,4 +1,8 @@
 node_modules
+collector/node_modules
+collector/.cache
+collector/.env
+collector/.env.*
 npm-debug.log
 .git
 .gitignore
@@ -12,6 +16,8 @@ README.md
 .claude
 # Local diagnostic scripts - not needed at runtime
 test-*.js
+test/
+.github/
 
 # Packaging and listing assets - consumed from GitHub, never served by the app.
 # public/ has its own images and is NOT affected by these.
@@ -23,3 +29,15 @@ templates
 build-docker.sh
 docker-compose.yml
 LICENSE
+seven-seats/node_modules
+seven-seats/.env
+seven-seats/.env.*
+seven-seats/.data
+
+# Seven Seats host-entered mail credentials and interrupted writes
+mail-settings.json
+.mail-settings-*
+
+# Seven Seats invitation encryption key
+signin-encryption-key
+.signin-key-*

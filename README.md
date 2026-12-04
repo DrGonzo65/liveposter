@@ -230,6 +230,33 @@ file containing the value — see [Docker secrets](DOCKER.md#docker-secrets).
 - Verify at least one system is configured
 - Make sure you have movies in your library
 
+## Independent catalog collector
+
+Movie discovery, metadata enrichment and catalog storage now live in the
+independent [collector service](collector/README.md). LivePoster consumes its local
+API and retains playback monitoring, poster display and slideshow preferences.
+The collector also exposes stable movie, edition and source-copy IDs through its
+canonical API; existing poster endpoints keep their compatible record format.
+
+Existing `npm start`, `node server.js`, and Docker commands start both processes
+with a launcher. Keep the same settings, public port and `.cache` volume; the
+collector safely imports your JSON catalog into SQLite and retains the original
+and a verified backup. No extra
+container or configuration is required for the default installation.
+
+An existing standalone collector can be selected with `COLLECTOR_URL` and
+`COLLECTOR_TOKEN` (or `COLLECTOR_TOKEN_FILE`). This disables the bundled collector.
+See the collector guide for standalone installation, handoff and rollback.
+The collector is currently staged in this repository with its own package and
+Dockerfile; a separate repository/release has not yet been published.
+
+## Development tests
+
+Run `npm ci` and `npm test` for the offline compatibility suite. It uses fabricated
+movie libraries and temporary settings/cache directories, with no theater hardware
+or API credentials required. API tests use a temporary loopback listener.
+See [test/README.md](test/README.md) for coverage and remaining integration checks.
+
 ## Project Structure
 
 ```
@@ -238,10 +265,13 @@ liveposter/
 │   ├── kaleidescape.js   # Kaleidescape TCP/IP control client
 │   ├── plex.js           # Plex API integration
 │   ├── jellyfin.js       # Jellyfin API integration
-│   ├── tmdb.js           # TheMovieDB metadata enrichment
-│   ├── omdb.js           # OMDb lookups (Rotten Tomatoes scores)
-│   ├── cache.js          # Metadata cache manager
-│   └── monitor.js        # Media monitoring service
+│   ├── tmdb.js           # Legacy import shim into collector
+│   ├── omdb.js           # Legacy import shim into collector
+│   ├── cache.js          # Legacy import shim into collector
+│   ├── catalog-client.js # HTTP consumer and last-known snapshot
+│   ├── launcher.js       # Bundled process supervision
+│   └── monitor.js        # Playback monitoring and catalog read view
+├── collector/            # Independent catalog service, adapters and storage
 ├── public/
 │   ├── index.html        # Poster display
 │   ├── app.js            # Display logic
@@ -249,7 +279,8 @@ liveposter/
 │   ├── manage.html       # Metadata manager + settings UI
 │   └── manage.js         # Manager logic
 ├── .cache/               # Metadata cache + saved settings (mount this in Docker)
-├── server.js             # Express server
+├── server.js             # Compatible launcher entry point
+├── app.js                # LivePoster Express application
 ├── package.json
 ├── .env.example
 ├── SETUP.md              # Full setup guide
@@ -264,3 +295,8 @@ Inspired by [posterr](https://github.com/petersem/posterr) by petersem.
 ## License
 
 MIT
+
+The collector provides a credential-filtered, versioned [Seven Seats export](collector/README.md#safe-seven-seats-export) with stable movie/edition IDs and an optional read-only export token. Existing LivePoster configuration remains compatible.
+Seven Seats can opt into `/v2/export/seven-seats` for safe public TMDB poster references; private media-server artwork remains local. See the [artwork contract](collector/README.md#public-poster-artwork-v2) for fallback and versioning details.
+
+The collector also supports optional [outbound publishing](collector/README.md#outbound-publishing-to-seven-seats), with persistent retries and revision acknowledgements. It requires a paired Seven Seats receiver and no inbound home-network access.

@@ -1,9 +1,10 @@
 {
   "name": "liveposter",
-  "version": "1.2.4",
+  "version": "1.3.0",
   "description": "Media poster display server for Kaleidescape, Plex, Jellyfin, and Nvidia Shield",
   "main": "server.js",
   "scripts": {
+    "test": "node --test test/compatibility/*.test.js",
     "start": "node server.js",
     "dev": "nodemon server.js"
   },
@@ -28,6 +29,7 @@
     "node": ">=18"
   },
   "dependencies": {
+    "ajv": "8.20.0",
     "axios": "^1.6.0",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
@@ -36,5 +38,8 @@
   },
   "devDependencies": {
     "nodemon": "^3.0.1"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "11.10.0"
   }
 }
